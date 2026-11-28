@@ -1,10 +1,12 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Brain, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked, CalendarCheck, LibraryBig, Pill } from 'lucide-react';
+import { Heart, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked, CalendarCheck, LibraryBig, Pill } from 'lucide-react';
 import { mockArticles } from '@/data/mockArticles';
 import { bodyParts, bodyPartEmojis } from '@/data/bodyParts';
-import { mockDiseases } from '@/data/mockDiseases';
+import { icd10Catalog } from '@/data/icd10Catalog';
 import { clinicalScales } from '@/data/clinicalScales';
 import { clinicalGuidelines } from '@/data/guidelines';
+import { loadDrugMeta } from '@/utils/drugs';
 
 const features = [
   { icon: Stethoscope, title: '智能问诊', desc: '多维度症状采集，AI 辅助健康分析', color: 'bg-primary/10 text-primary', to: '/consult' },
@@ -17,13 +19,29 @@ const features = [
   { icon: BookOpen, title: '健康知识库', desc: '精选科普文章，覆盖常见疾病与家庭护理', color: 'bg-info/soft text-info', to: '/knowledge' },
 ];
 
-const stats = [
-  { icon: Brain, value: `${mockDiseases.length} 种`, label: '常见病症' },
-  { icon: ClipboardList, value: `${clinicalScales.length} 份`, label: '临床量表' },
-  { icon: BookMarked, value: `${clinicalGuidelines.length} 部`, label: '临床指南' },
-];
-
 export default function Home() {
+  const [drugTotal, setDrugTotal] = useState<number | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    loadDrugMeta()
+      .then((m) => {
+        if (alive) setDrugTotal(m.total);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const stats = [
+    { icon: LibraryBig, value: icd10Catalog.length.toLocaleString(), label: '疾病类目' },
+    { icon: Pill, value: drugTotal ? drugTotal.toLocaleString() : '1.1 万+', label: '药品说明书' },
+    { icon: ClipboardList, value: `${clinicalScales.length}`, label: '临床量表' },
+    { icon: BookMarked, value: `${clinicalGuidelines.length}`, label: '临床指南' },
+    { icon: BookOpen, value: `${mockArticles.length}`, label: '健康文章' },
+  ];
+
   return (
     <div className="animate-fadeIn">
       <section className="relative overflow-hidden">
@@ -51,14 +69,14 @@ export default function Home() {
                 </Link>
                 <Link to="/knowledge" className="btn-secondary text-base">浏览健康知识</Link>
               </div>
-              <div className="flex gap-8 pt-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-4 pt-6 max-w-lg">
                 {stats.map((s) => (
-                  <div key={s.label} className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center text-primary">
-                      <s.icon className="w-5 h-5" />
+                  <div key={s.label} className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 shrink-0 rounded-xl bg-white border border-neutral-200 flex items-center justify-center text-primary">
+                      <s.icon className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="font-display text-xl font-bold text-neutral-900">{s.value}</div>
+                    <div className="min-w-0">
+                      <div className="font-display text-lg font-bold text-neutral-900 leading-tight">{s.value}</div>
                       <div className="text-xs text-neutral-500">{s.label}</div>
                     </div>
                   </div>
