@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked, CalendarCheck, LibraryBig, Pill } from 'lucide-react';
+import { Heart, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked, CalendarCheck, LibraryBig, Pill, FlaskConical } from 'lucide-react';
 import { mockArticles } from '@/data/mockArticles';
 import { bodyParts, bodyPartEmojis } from '@/data/bodyParts';
 import { icd10Catalog } from '@/data/icd10Catalog';
@@ -10,6 +10,7 @@ import { loadDrugMeta } from '@/utils/drugs';
 
 const features = [
   { icon: Stethoscope, title: '智能问诊', desc: '多维度症状采集，AI 辅助健康分析', color: 'bg-primary/10 text-primary', to: '/consult' },
+  { icon: FlaskConical, title: '报告解读', desc: '上传检验检查报告，识别异常指标并给出就医建议', color: 'bg-warning/10 text-warning', to: '/lab-report' },
   { icon: LibraryBig, title: '疾病库', desc: 'ICD-10 中文全类目检索，按科室找到就诊方向', color: 'bg-accent/10 text-accent', to: '/diseases' },
   { icon: Pill, title: '药品说明书', desc: '1.1 万+ 份市售药品说明书，适应症/用法/禁忌可查', color: 'bg-emerald-50 text-emerald-600', to: '/drugs' },
   { icon: FileText, title: '医生处理意见', desc: '每种可能性都附带医生视角的详细处理方案', color: 'bg-accent/10 text-accent', to: '/consult' },

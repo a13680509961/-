@@ -23,6 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
+# 工作区记忆（本地数据，不上传）
+.workbuddy/
+
 # Trae 本地工作区文件（不上传到仓库）
 .trae/
 .screenshots/

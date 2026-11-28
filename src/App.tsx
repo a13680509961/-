@@ -18,6 +18,7 @@ import Triage from '@/pages/Triage';
 import Diseases from '@/pages/Diseases';
 import Drugs from '@/pages/Drugs';
 import DrugDetail from '@/pages/DrugDetail';
+import LabReport from '@/pages/LabReport';
 
 const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/diseases" element={<Diseases />} />
             <Route path="/drugs" element={<Drugs />} />
             <Route path="/drugs/:id" element={<DrugDetail />} />
+            <Route path="/lab-report" element={<LabReport />} />
             <Route path="/knowledge" element={<Knowledge />} />
             <Route path="/knowledge/:slug" element={<KnowledgeDetail />} />
             <Route path="/history" element={<History />} />
