@@ -6,6 +6,8 @@ import {
   Pill, FileSearch, Activity, CalendarCheck, UserCheck, ShieldAlert
 } from 'lucide-react';
 import { loadById, deleteById, formatDate } from '@/utils/storage';
+import { findVisitByResult } from '@/utils/followUp';
+import { buildTriage, triageLevelMeta } from '@/utils/triage';
 import type { DiagnosisResult } from '@/utils/diagnose';
 import { bodyParts, companionSymptoms, durationOptions, severityOptions } from '@/data/bodyParts';
 
@@ -38,6 +40,11 @@ export default function Result() {
   const durLabel = durationOptions.find((d) => d.value === result.input.duration)?.label || result.input.duration;
   const sevLabel = severityOptions.find((s) => s.value === result.input.severity)?.label || result.input.severity;
   const compNames = result.input.companionIds.map((c) => companionSymptoms.find((cs) => cs.id === c)?.name).filter(Boolean) as string[];
+  const linkedVisit = findVisitByResult(result.id);
+  const triage = buildTriage(result);
+  const triageMeta = triageLevelMeta[triage.level];
+  const TriageIcon = triage.level === 'emergency' ? AlertTriangle : triage.level === 'urgent' ? AlertCircle : triage.level === 'observe' ? CheckCircle : Stethoscope;
+  const internetLabel = triage.internet.fit === 'suitable' ? '适合线上' : triage.internet.fit === 'limited' ? '线上受限' : '需线下就诊';
 
   const del = () => { if (confirm('确认删除此条问诊记录吗？')) { deleteById(result.id); navigate('/history', { replace: true }); } };
 
@@ -56,6 +63,29 @@ export default function Result() {
           </div>
         </div>
       </div>
+
+      {/* 预诊分诊摘要 */}
+      <Link to={`/triage/${result.id}`} className={`card p-5 mb-8 block border-l-4 ${triageMeta.border} hover:-translate-y-0.5`}>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${triageMeta.box} ${triageMeta.icon}`}>
+            <TriageIcon className="w-5 h-5" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <h3 className="font-semibold text-neutral-900">预诊分诊</h3>
+              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${triageMeta.badge}`}>{triageMeta.label}</span>
+              <span className="text-xs text-neutral-400">建议 {triageMeta.timeframe}</span>
+            </div>
+            <p className="text-sm text-neutral-600 leading-relaxed">{triage.summary}</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-500 mt-2">
+              <span>推荐科室：<span className="text-neutral-800 font-medium">{triage.department.primary}</span></span>
+              <span>医院：{triage.hospital.tier}</span>
+              <span>互联网医院：{internetLabel}</span>
+            </div>
+          </div>
+          <span className="btn-secondary whitespace-nowrap">查看分诊建议</span>
+        </div>
+      </Link>
 
       {/* Input summary */}
       <div className="card p-5 mb-8">
@@ -236,6 +266,26 @@ export default function Result() {
           </div>
         </div>
       )}
+
+      {/* 就医后回访入口 */}
+      <div className="card p-6 mb-8 border-l-4 border-primary">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+            <CalendarCheck className="w-5 h-5" />
+          </div>
+          <div className="flex-1">
+            <h3 className="font-semibold text-neutral-900 mb-1">就医后回访</h3>
+            <p className="text-sm text-neutral-500 leading-relaxed">
+              就诊后记录医院、诊断与医嘱，系统会按 3/7/14/30 天自动生成回访计划，跟踪症状变化与用药反应，并提示继续观察、复诊或尽快就医。
+            </p>
+          </div>
+          {linkedVisit ? (
+            <Link to={`/follow-up/${linkedVisit.id}`} className="btn-secondary whitespace-nowrap">查看回访计划</Link>
+          ) : (
+            <Link to={`/follow-up/new?resultId=${result.id}`} className="btn-primary whitespace-nowrap">记录就医 · 开始回访</Link>
+          )}
+        </div>
+      </div>
 
       {/* Emergency notice */}
       <div className="p-5 rounded-2xl bg-neutral-900 text-white mb-8">

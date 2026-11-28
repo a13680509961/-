@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Heart, Brain, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked } from 'lucide-react';
+import { Heart, Brain, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked, CalendarCheck, LibraryBig, Pill } from 'lucide-react';
 import { mockArticles } from '@/data/mockArticles';
 import { bodyParts, bodyPartEmojis } from '@/data/bodyParts';
 import { mockDiseases } from '@/data/mockDiseases';
@@ -8,7 +8,10 @@ import { clinicalGuidelines } from '@/data/guidelines';
 
 const features = [
   { icon: Stethoscope, title: '智能问诊', desc: '多维度症状采集，AI 辅助健康分析', color: 'bg-primary/10 text-primary', to: '/consult' },
+  { icon: LibraryBig, title: '疾病库', desc: 'ICD-10 中文全类目检索，按科室找到就诊方向', color: 'bg-accent/10 text-accent', to: '/diseases' },
+  { icon: Pill, title: '药品说明书', desc: '1.1 万+ 份市售药品说明书，适应症/用法/禁忌可查', color: 'bg-emerald-50 text-emerald-600', to: '/drugs' },
   { icon: FileText, title: '医生处理意见', desc: '每种可能性都附带医生视角的详细处理方案', color: 'bg-accent/10 text-accent', to: '/consult' },
+  { icon: CalendarCheck, title: '就医后回访', desc: '就诊后记录医嘱，按 3/7/14/30 天自动回访跟踪恢复', color: 'bg-primary/10 text-primary', to: '/follow-up' },
   { icon: ClipboardList, title: '临床量表', desc: 'PHQ-9、GAD-7 等国际通用评估量表在线测评', color: 'bg-warning/10 text-warning', to: '/scales' },
   { icon: BookMarked, title: '临床指南', desc: '权威诊疗指南与专家共识核心要点速览', color: 'bg-info/10 text-info', to: '/guidelines' },
   { icon: BookOpen, title: '健康知识库', desc: '精选科普文章，覆盖常见疾病与家庭护理', color: 'bg-info/soft text-info', to: '/knowledge' },

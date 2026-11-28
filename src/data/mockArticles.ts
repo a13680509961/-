@@ -1,3 +1,6 @@
+import { articlesExtraA } from './articlesExtraA';
+import { articlesExtraB } from './articlesExtraB';
+
 export interface Article {
   slug: string;
   title: string;
@@ -409,3 +412,5 @@ export const mockArticles: Article[] = [
     tag: '科普',
   },
 ];
+
+mockArticles.push(...articlesExtraA, ...articlesExtraB);

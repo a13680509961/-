@@ -27,3 +27,11 @@ dist-ssr
 .trae/
 .screenshots/
 .trae-html-share-packages/
+
+# 本地运行/交付产物（不上传到仓库）
+.dumate/
+outputs/
+.dsh-office-*/
+video_view/
+*.zip
+就医后回访功能.md

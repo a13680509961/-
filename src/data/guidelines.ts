@@ -1,6 +1,9 @@
 // 临床指南数据库（参考医脉通临床指南模块）
 // 收录中国权威学术机构发布的诊疗指南/专家共识的核心内容摘要
 
+import { guidelinesExtraA } from './guidelinesExtraA';
+import { guidelinesExtraB } from './guidelinesExtraB';
+
 export interface GuidelineSection {
   heading: string;
   items: string[];
@@ -474,9 +477,187 @@ export const clinicalGuidelines: ClinicalGuideline[] = [
     evidenceNote: '本摘要依据中华医学会精神医学分会相关指南整理。抗焦虑/抗抑郁药物均为处方药，必须在精神科或心理科医生指导下使用和停用。',
     relatedDiseases: ['anxiety-disorder', 'depression', 'insomnia'],
   },
+{
+    id: 'lipids-2023',
+    title: '中国血脂管理指南（2023 年）',
+    englishTitle: 'Chinese Guidelines for Lipid Management (2023)',
+    issuer: '中国血脂管理指南修订联合专家委员会',
+    year: '2023',
+    department: '心血管内科',
+    summary: '覆盖血脂筛查、动脉粥样硬化性心血管疾病（ASCVD）危险分层、降脂目标与他汀/非他汀药物应用，是血脂异常管理的核心参考。',
+    keyPoints: [
+      'LDL-C 是首要干预靶点，危险分层决定目标值：超高危 <1.4 mmol/L 且较基线下降 ≥50%；极高危 <1.8 mmol/L 且下降 ≥50%',
+      '高危人群 LDL-C 目标 <2.6 mmol/L；中低危 <3.4 mmol/L',
+      '生活方式是基础：限制饱和脂肪与反式脂肪、增加膳食纤维、规律运动、控制体重',
+      '他汀是降脂基石；不达标可联合胆固醇吸收抑制剂或 PCSK9 抑制剂',
+      '启动药物治疗前评估肝功能、肌酸激酶与药物相互作用',
+    ],
+    sections: [
+      { heading: '筛查与评估', items: [
+        '20 岁以上成年人至少每 5 年检测一次血脂；40 岁以上每年检测',
+        'ASCVD 危险分层依据：既往病史、血压、吸烟、糖尿病、LDL-C 水平等',
+        '家族性高胆固醇血症需早期筛查，必要时进行基因检测',
+      ] },
+      { heading: '降脂目标', items: [
+        '超高危：LDL-C <1.4 mmol/L 且较基线降低 ≥50%',
+        '极高危：LDL-C <1.8 mmol/L 且降低 ≥50%',
+        '高危：LDL-C <2.6 mmol/L；中低危：<3.4 mmol/L',
+      ] },
+      { heading: '药物与随访', items: [
+        '中等强度他汀作为多数患者的起始方案，根据耐受性调整',
+        '他汀治疗后 4-6 周复查血脂、肝酶与肌酸激酶，达标后每 3-6 个月复查',
+        '出现明显肌痛、乏力或酱油色尿应及时就医',
+      ] },
+    ],
+    evidenceNote: '本摘要依据《中国血脂管理指南（2023年）》公开要点整理，具体目标值与用药方案须由医生结合个体情况确定。',
+    relatedDiseases: [],
+  },
+  {
+    id: 'copd-2021',
+    title: '慢性阻塞性肺疾病诊治指南（2021 年修订版）',
+    englishTitle: 'Guidelines for the Diagnosis and Management of COPD (2021)',
+    issuer: '中华医学会呼吸病学分会慢性阻塞性肺疾病学组',
+    year: '2021',
+    department: '呼吸内科',
+    summary: '系统阐述慢阻肺的筛查、肺功能诊断、症状与急性加重评估、稳定期分组治疗及康复管理。',
+    keyPoints: [
+      '诊断需肺功能：吸入支气管舒张剂后 FEV1/FVC <0.70 可确诊',
+      '评估采用症状（mMRC、CAT）与急性加重史，分为 A、B、E 组',
+      '戒烟是最重要的干预措施，同时建议流感疫苗与肺炎疫苗接种',
+      '稳定期以吸入支气管舒张剂为基础，按分组选择 LAMA、LABA 或联合 ICS',
+      '急性加重期需短效支气管舒张剂、全身糖皮质激素与抗感染评估',
+    ],
+    sections: [
+      { heading: '诊断与评估', items: [
+        '有咳嗽、咳痰、气促及危险因素暴露者应行肺功能检查',
+        'CAT ≥20 分或 mMRC ≥2 分提示症状较重',
+        '每年急性加重 ≥2 次或 ≥1 次住院视为高急性加重风险',
+      ] },
+      { heading: '稳定期治疗', items: [
+        'A 组：短效或长效支气管舒张剂；B 组：LAMA+LABA',
+        'E 组：LAMA+LABA，血嗜酸粒细胞升高者可考虑联合 ICS',
+        '非药物：戒烟、肺康复训练、长期氧疗（符合指征者）、疫苗接种',
+      ] },
+      { heading: '急性加重处理', items: [
+        '增加短效支气管舒张剂使用，必要时加用全身糖皮质激素（一般 5 天）',
+        '出现脓痰、发热等感染征象时评估抗菌药物指征',
+        '出现意识改变、呼吸窘迫、发绀或血氧明显下降需急诊/住院',
+      ] },
+    ],
+    evidenceNote: '本摘要依据《慢性阻塞性肺疾病诊治指南（2021年修订版）》要点整理，吸入药物装置使用与剂量调整需由呼吸专科医生指导。',
+    relatedDiseases: [],
+  },
+  {
+    id: 'gout-2019',
+    title: '中国高尿酸血症与痛风诊疗指南（2019）',
+    englishTitle: 'Chinese Guidelines for the Diagnosis and Management of Hyperuricemia and Gout (2019)',
+    issuer: '中华医学会内分泌学分会',
+    year: '2019',
+    department: '风湿免疫科',
+    summary: '规范高尿酸血症与痛风的诊断、急性发作处理、降尿酸治疗指征与目标，以及生活方式管理。',
+    keyPoints: [
+      '血尿酸 >420 μmol/L 定义为高尿酸血症；痛风诊断需结合关节表现与尿酸水平',
+      '急性发作期尽早抗炎：NSAIDs、低剂量秋水仙碱或糖皮质激素（按禁忌选择）',
+      '降尿酸目标：一般患者血尿酸 <360 μmol/L；有痛风石或频繁发作者 <300 μmol/L',
+      '降尿酸药物以别嘌醇、非布司他、苯溴马隆为主，小剂量起始并逐步滴定',
+      '急性期不建议随意停用已开始的降尿酸药；生活方式干预贯穿全程',
+    ],
+    sections: [
+      { heading: '诊断', items: [
+        '关节液或痛风石中发现尿酸盐结晶可确诊',
+        '超声或双能 CT 有助于发现尿酸盐沉积',
+        '需与化脓性关节炎、假性痛风等鉴别',
+      ] },
+      { heading: '急性发作', items: [
+        '发作 24 小时内尽早用药，越早效果越好',
+        '受累关节休息、冰敷，避免热敷与按摩',
+        '正在使用降尿酸药者一般不必停用，但初期需预防发作',
+      ] },
+      { heading: '长期管理', items: [
+        '限制高嘌呤食物、酒精（尤其啤酒）与含糖饮料，多饮水',
+        '控制体重、避免剧烈减重诱发发作',
+        '降尿酸初期可联合低剂量秋水仙碱预防发作，定期复查尿酸与肝肾功',
+      ] },
+    ],
+    evidenceNote: '本摘要依据《中国高尿酸血症与痛风诊疗指南（2019）》要点整理，急性期与降尿酸药物选择须由医生根据肾功能与合并症决定。',
+    relatedDiseases: [],
+  },
+  {
+    id: 'h-pylori-2022',
+    title: '中国幽门螺杆菌感染治疗指南（2022 年版）',
+    englishTitle: 'Chinese Guidelines for the Treatment of Helicobacter pylori Infection (2022)',
+    issuer: '中华医学会消化病学分会幽门螺杆菌学组',
+    year: '2022',
+    department: '消化内科',
+    summary: '针对幽门螺杆菌感染的检测、根除指征、铋剂四联方案选择与根除后复查给出推荐。',
+    keyPoints: [
+      '检测首选尿素呼气试验或粪便抗原，检测前需停用质子泵抑制剂至少 2 周、抗菌药物 4 周',
+      '消化性溃疡、胃 MALT 淋巴瘤、慢性胃炎伴消化不良等为明确根除指征',
+      '推荐铋剂四联方案（PPI + 铋剂 + 两种抗菌药物），疗程一般 14 天',
+      '根除治疗结束后至少 4 周复查尿素呼气试验确认是否成功',
+      '青霉素过敏者需选择替代抗菌药物方案，避免自行用药',
+    ],
+    sections: [
+      { heading: '检测', items: [
+        '尿素呼气试验无创、准确，是根除后复查的首选',
+        '胃镜检查可同时评估黏膜病变并取活检',
+      ] },
+      { heading: '根除治疗', items: [
+        '铋剂四联方案疗程 14 天，需足量足疗程',
+        '服药期间避免饮酒，注意铋剂导致的黑便属正常现象',
+        '出现严重皮疹、腹泻或肝功能异常应及时停药并就诊',
+      ] },
+      { heading: '复查与随访', items: [
+        '停药至少 4 周后复查，避免假阴性',
+        '根除失败者建议间隔 3-6 个月后更换方案再治疗',
+      ] },
+    ],
+    evidenceNote: '本摘要依据《中国幽门螺杆菌感染治疗指南（2022年版）》要点整理，抗菌药物组合须由消化科医生根据耐药情况与过敏史开具。',
+    relatedDiseases: [],
+  },
+  {
+    id: 'insomnia-2017',
+    title: '中国成人失眠诊断与治疗指南（2017 版）',
+    englishTitle: 'Chinese Guidelines for the Diagnosis and Treatment of Insomnia in Adults (2017)',
+    issuer: '中华医学会神经病学分会睡眠障碍学组',
+    year: '2017',
+    department: '神经内科',
+    summary: '涵盖成人失眠的评估、诊断标准、认知行为治疗、药物治疗原则及特殊人群处理。',
+    keyPoints: [
+      '失眠诊断需满足入睡困难/维持困难/早醒，并伴日间功能损害，每周 ≥3 次、持续 ≥3 个月为慢性失眠',
+      '失眠认知行为治疗（CBT-I）为慢性失眠的一线治疗',
+      '药物治疗遵循短期、小剂量、间断使用原则，避免长期依赖',
+      '需筛查焦虑抑郁、睡眠呼吸暂停、不宁腿综合征等共病',
+      '睡眠卫生教育贯穿始终：固定作息、限制卧床时间、减少午后咖啡因',
+    ],
+    sections: [
+      { heading: '评估', items: [
+        '详细询问睡眠日记、用药与饮酒咖啡习惯',
+        '必要时行多导睡眠监测排除睡眠呼吸障碍',
+        '评估情绪状态与自杀风险',
+      ] },
+      { heading: '非药物治疗', items: [
+        'CBT-I 包括睡眠限制、刺激控制、认知重构与放松训练',
+        '保持固定起床时间，白天不补觉超过 30 分钟',
+        '睡前 1 小时避免屏幕蓝光与剧烈运动',
+      ] },
+      { heading: '药物治疗', items: [
+        '短期使用非苯二氮䓬类催眠药，需医生评估后开具',
+        '避免与酒精同服，老年人注意跌倒与认知影响',
+        '停药应逐步减量，避免反跳性失眠',
+      ] },
+    ],
+    evidenceNote: '本摘要依据《中国成人失眠诊断与治疗指南（2017版）》要点整理，催眠药物均为处方药，须在医生指导下使用与停用。',
+    relatedDiseases: [],
+  },
 ];
 
-export const guidelineDepartments = ['全部', '心血管内科', '内分泌科', '呼吸内科', '消化内科', '神经内科', '精神心理科'];
+clinicalGuidelines.push(...guidelinesExtraA, ...guidelinesExtraB);
+
+export const guidelineDepartments = [
+  '全部', '心血管内科', '内分泌科', '呼吸内科', '消化内科', '肾内科', '神经内科',
+  '精神心理科', '风湿免疫科', '皮肤科', '感染科', '妇产科', '泌尿外科', '肿瘤科', '全科医学',
+];
 
 export function getGuidelineById(id: string): ClinicalGuideline | undefined {
   return clinicalGuidelines.find((g) => g.id === id);

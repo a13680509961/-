@@ -1,6 +1,9 @@
 // 临床评估量表数据库（参考医脉通临床量表模块）
 // 每个量表包含：题目、选项分值、计分规则、结果分档解读
 
+import { scalesExtraA } from './scalesExtraA';
+import { scalesExtraB } from './scalesExtraB';
+
 export interface ScaleOption {
   label: string;
   score: number;
@@ -642,9 +645,257 @@ export const clinicalScales: ClinicalScale[] = [
     ],
     relatedDiseases: ['sleep-disorder', 'anxiety', 'depression'],
   },
+{
+    id: 'isi',
+    abbr: 'ISI',
+    name: '失眠严重程度指数',
+    fullName: '失眠严重程度指数（Insomnia Severity Index）',
+    category: '睡眠医学',
+    purpose: '评估失眠严重程度及其对日间功能的影响，可用于疗效随访。',
+    applicable: '近 2 周存在入睡困难、维持睡眠困难或早醒的成年人',
+    timeMinutes: 2,
+    source: 'Bastien CH, et al. Sleep Med. 2001',
+    instruction: '请根据最近 2 周的情况，选择最符合的选项。',
+    options: [
+      { label: '完全没有', score: 0 },
+      { label: '轻度', score: 1 },
+      { label: '中度', score: 2 },
+      { label: '重度', score: 3 },
+      { label: '非常严重', score: 4 },
+    ],
+    maxScore: 28,
+    questions: [
+      { id: 1, text: '入睡困难的严重程度' },
+      { id: 2, text: '夜间醒来后难以再入睡的严重程度' },
+      { id: 3, text: '早醒且难以再入睡的严重程度' },
+      { id: 4, text: '对当前睡眠模式的满意度' },
+      { id: 5, text: '睡眠问题对白天情绪的影响程度' },
+      { id: 6, text: '睡眠问题对白天工作、学习或生活的影响程度' },
+      { id: 7, text: '他人是否注意到您因睡眠问题而状态变差' },
+    ],
+    interpretations: [
+      { min: 0, max: 7, level: '无临床意义的失眠', color: '#10B981', description: '总分 0-7 分，未达到临床失眠水平。', suggestion: '固定起床时间、午后限制咖啡因、睡前 1 小时减少屏幕使用；保持规律运动。' },
+      { min: 8, max: 14, level: '亚临床失眠', color: '#F59E0B', description: '总分 8-14 分，存在轻度失眠症状。', suggestion: '先做睡眠卫生调整并记录睡眠日记，2-4 周后复测；持续影响白天状态时到睡眠专科评估。' },
+      { min: 15, max: 21, level: '中度失眠', color: '#E76F51', description: '总分 15-21 分，提示中度临床失眠。', suggestion: '建议至睡眠医学科或精神心理科就诊，慢性失眠首选失眠认知行为治疗（CBT-I），药物需医生指导。' },
+      { min: 22, max: 28, level: '重度失眠', color: '#DC2626', description: '总分 22-28 分，日间功能明显受损。', suggestion: '建议尽快就诊，评估是否合并焦虑抑郁或睡眠呼吸障碍；避免自行长期服用安眠药。' },
+    ],
+    relatedDiseases: [],
+  },
+  {
+    id: 'ess',
+    abbr: 'ESS',
+    name: '爱泼斯坦嗜睡量表',
+    fullName: '爱泼斯坦日间嗜睡量表（Epworth Sleepiness Scale）',
+    category: '睡眠医学',
+    purpose: '评估日常情境下的日间嗜睡程度，辅助筛查睡眠呼吸暂停。',
+    applicable: '存在白天困倦、打瞌睡或打鼾的成年人',
+    timeMinutes: 2,
+    source: 'Johns MW. Sleep. 1991',
+    instruction: '请评估在以下情境中打瞌睡（不只是疲倦）的可能性。',
+    options: [
+      { label: '从不打瞌睡', score: 0 },
+      { label: '偶尔打瞌睡', score: 1 },
+      { label: '有时打瞌睡', score: 2 },
+      { label: '经常打瞌睡', score: 3 },
+    ],
+    maxScore: 24,
+    questions: [
+      { id: 1, text: '坐着阅读时' },
+      { id: 2, text: '看电视时' },
+      { id: 3, text: '在公共场所安静坐着（如开会、看电影）时' },
+      { id: 4, text: '乘车连续 1 小时且不休息时' },
+      { id: 5, text: '下午躺下休息时' },
+      { id: 6, text: '坐着与人交谈时' },
+      { id: 7, text: '午饭后安静坐着时' },
+      { id: 8, text: '开车等红灯或堵车几分钟时' },
+    ],
+    interpretations: [
+      { min: 0, max: 5, level: '日间嗜睡不明显', color: '#10B981', description: '总分 0-5 分，属于正常范围。', suggestion: '保持规律睡眠时长；若仍感疲劳，可记录睡眠日记并关注情绪与甲状腺功能。' },
+      { min: 6, max: 10, level: '轻度嗜睡', color: '#F59E0B', description: '总分 6-10 分，日间嗜睡轻度升高。', suggestion: '保证 7-8 小时睡眠，减少熬夜与睡前饮酒；伴打鼾或夜间憋醒时建议做睡眠呼吸监测。' },
+      { min: 11, max: 15, level: '中度嗜睡', color: '#E76F51', description: '总分 11-15 分，提示异常日间嗜睡。', suggestion: '建议至睡眠专科评估阻塞性睡眠呼吸暂停、发作性睡病等；避免疲劳驾驶。' },
+      { min: 16, max: 24, level: '重度嗜睡', color: '#DC2626', description: '总分 16-24 分，存在安全风险。', suggestion: '尽快完成多导睡眠监测；明确病因前避免驾驶与高空作业。' },
+    ],
+    relatedDiseases: [],
+  },
+  {
+    id: 'stop-bang',
+    abbr: 'STOP-BANG',
+    name: '睡眠呼吸暂停筛查',
+    fullName: 'STOP-BANG 阻塞性睡眠呼吸暂停筛查问卷',
+    category: '睡眠医学',
+    purpose: '快速筛查阻塞性睡眠呼吸暂停（OSA）高风险人群。',
+    applicable: '打鼾、夜间憋醒、白天嗜睡或肥胖的成年人',
+    timeMinutes: 1,
+    source: 'Chung F, et al. Anesthesiology. 2008',
+    instruction: '请根据实际情况回答是或否。',
+    options: [
+      { label: '是', score: 1 },
+      { label: '否', score: 0 },
+    ],
+    maxScore: 8,
+    questions: [
+      { id: 1, text: 'Snoring：您是否大声打鼾（隔门可闻或伴侣抱怨）？' },
+      { id: 2, text: 'Tired：白天是否经常感到疲倦、嗜睡或乏力？' },
+      { id: 3, text: 'Observed：是否有人观察到您睡眠中呼吸暂停、憋气或喘醒？' },
+      { id: 4, text: 'Pressure：您是否有高血压或正在服用降压药？' },
+      { id: 5, text: 'BMI：您的 BMI 是否大于 35 kg/m²？' },
+      { id: 6, text: 'Age：您的年龄是否大于 50 岁？' },
+      { id: 7, text: 'Neck：您的颈围是否大于 40 cm？' },
+      { id: 8, text: 'Gender：您的性别是否为男性？' },
+    ],
+    interpretations: [
+      { min: 0, max: 2, level: '低风险', color: '#10B981', description: '0-2 分提示 OSA 风险较低。', suggestion: '保持健康体重、侧卧睡眠、睡前避免饮酒；打鼾或嗜睡加重时复测或就诊。' },
+      { min: 3, max: 4, level: '中等风险', color: '#F59E0B', description: '3-4 分提示 OSA 中等风险。', suggestion: '建议至呼吸科或睡眠专科行睡眠呼吸监测（便携或 PSG）明确诊断。' },
+      { min: 5, max: 8, level: '高风险', color: '#DC2626', description: '5-8 分提示 OSA 高风险。', suggestion: '尽快完成睡眠呼吸监测；确诊后可通过减重、CPAP 或口腔矫治器治疗，避免疲劳驾驶。' },
+    ],
+    relatedDiseases: [],
+  },
+  {
+    id: 'who-5',
+    abbr: 'WHO-5',
+    name: '幸福感指数',
+    fullName: '世界卫生组织五项幸福感指数量表（WHO-5 Well-Being Index）',
+    category: '精神心理',
+    purpose: '评估近 2 周主观幸福感，可用于抑郁初筛。',
+    applicable: '希望快速了解近期情绪与幸福感的成年人',
+    timeMinutes: 1,
+    source: 'World Health Organization, 1998',
+    instruction: '请根据最近 2 周的情况选择最符合的频率。',
+    options: [
+      { label: '从未', score: 0 },
+      { label: '偶尔', score: 1 },
+      { label: '少于一半时间', score: 2 },
+      { label: '超过一半时间', score: 3 },
+      { label: '大部分时间', score: 4 },
+      { label: '一直', score: 5 },
+    ],
+    maxScore: 25,
+    questions: [
+      { id: 1, text: '我感到心情愉快、精神饱满' },
+      { id: 2, text: '我感到平静和放松' },
+      { id: 3, text: '我感到有活力、精力充沛' },
+      { id: 4, text: '我醒来时感到神清气爽、休息充分' },
+      { id: 5, text: '我的日常生活中充满让我感兴趣的事情' },
+    ],
+    interpretations: [
+      { min: 18, max: 25, level: '幸福感良好', color: '#10B981', description: '原始分 18-25（百分制约 ≥72），近期心理状态良好。', suggestion: '保持规律作息、运动与社交；遇压力事件时通过倾诉与放松训练调节。' },
+      { min: 13, max: 17, level: '幸福感一般', color: '#F59E0B', description: '原始分 13-17（约 52-68），幸福感偏低。', suggestion: '关注睡眠、运动与社交支持，记录情绪变化；2 周后复测，持续偏低建议进一步评估。' },
+      { min: 0, max: 12, level: '幸福感较差', color: '#DC2626', description: '原始分 ≤12（约 ≤48），心理健康状况需关注。', suggestion: '建议至精神心理科评估，排除抑郁障碍；出现自伤念头请立即求助（心理援助热线 400-161-9995）。' },
+    ],
+    relatedDiseases: [],
+  },
+  {
+    id: 'pss-10',
+    abbr: 'PSS-10',
+    name: '知觉压力量表',
+    fullName: '知觉压力评估量表（Perceived Stress Scale-10）',
+    category: '精神心理',
+    purpose: '评估过去 1 个月主观感受到的压力水平。',
+    applicable: '希望了解自身压力状态的成年人',
+    timeMinutes: 2,
+    source: 'Cohen S, et al. Health Psychol. 1983',
+    instruction: '请根据最近 1 个月的感受选择频率（第 4、5、7、8 题反向计分）。',
+    options: [
+      { label: '从不', score: 0 },
+      { label: '偶尔', score: 1 },
+      { label: '有时', score: 2 },
+      { label: '经常', score: 3 },
+      { label: '总是', score: 4 },
+    ],
+    maxScore: 40,
+    questions: [
+      { id: 1, text: '因发生意外的事情而感到心烦意乱' },
+      { id: 2, text: '感到无法掌控生活中的重要事情' },
+      { id: 3, text: '感到紧张不安和有压力' },
+      { id: 4, text: '对自己处理个人问题的能力有信心', options: [
+        { label: '从不', score: 4 }, { label: '偶尔', score: 3 }, { label: '有时', score: 2 }, { label: '经常', score: 1 }, { label: '总是', score: 0 },
+      ] },
+      { id: 5, text: '感到事情正按照自己的意愿发展', options: [
+        { label: '从不', score: 4 }, { label: '偶尔', score: 3 }, { label: '有时', score: 2 }, { label: '经常', score: 1 }, { label: '总是', score: 0 },
+      ] },
+      { id: 6, text: '发现自己无法应付所有必须做的事情' },
+      { id: 7, text: '能够控制生活中令人恼火的事情', options: [
+        { label: '从不', score: 4 }, { label: '偶尔', score: 3 }, { label: '有时', score: 2 }, { label: '经常', score: 1 }, { label: '总是', score: 0 },
+      ] },
+      { id: 8, text: '感到自己掌控着局面', options: [
+        { label: '从不', score: 4 }, { label: '偶尔', score: 3 }, { label: '有时', score: 2 }, { label: '经常', score: 1 }, { label: '总是', score: 0 },
+      ] },
+      { id: 9, text: '因为一些无法预料的事情发生而生气' },
+      { id: 10, text: '感到困难堆积如山，无法克服' },
+    ],
+    interpretations: [
+      { min: 0, max: 13, level: '压力较低', color: '#10B981', description: '总分 0-13 分，知觉压力较低。', suggestion: '维持现有节奏，保持运动与放松练习，定期自我觉察。' },
+      { min: 14, max: 26, level: '压力中等', color: '#F59E0B', description: '总分 14-26 分，压力处于中等水平。', suggestion: '安排规律运动、限制熬夜，尝试呼吸放松或正念练习；持续影响睡眠与情绪时考虑心理支持。' },
+      { min: 27, max: 40, level: '压力较高', color: '#DC2626', description: '总分 27-40 分，高压力状态可能影响身心健康。', suggestion: '建议至临床心理科评估并学习压力管理；伴失眠、情绪低落或躯体不适时尽早就诊。' },
+    ],
+    relatedDiseases: [],
+  },
+  {
+    id: 'sas',
+    abbr: 'SAS',
+    name: '焦虑自评量表',
+    fullName: 'Zung 焦虑自评量表（Self-Rating Anxiety Scale）',
+    category: '精神心理',
+    purpose: '评估近 1 周焦虑症状的严重程度。',
+    applicable: '存在紧张、担忧、心慌、手抖等焦虑表现的成年人',
+    timeMinutes: 5,
+    source: 'Zung WWK. Psychosomatics. 1971',
+    instruction: '请根据最近 1 周的实际情况选择频率（第 5、9、13、17、19 题反向计分）。',
+    options: [
+      { label: '没有或很少时间', score: 1 },
+      { label: '小部分时间', score: 2 },
+      { label: '相当多时间', score: 3 },
+      { label: '绝大部分或全部时间', score: 4 },
+    ],
+    maxScore: 80,
+    questions: [
+      { id: 1, text: '我觉得比平常容易紧张和着急' },
+      { id: 2, text: '我无缘无故地感到害怕' },
+      { id: 3, text: '我容易心里烦乱或觉得惊恐' },
+      { id: 4, text: '我觉得自己可能将要发疯' },
+      { id: 5, text: '我觉得一切都很好，也不会发生什么不幸', options: [
+        { label: '没有或很少时间', score: 4 }, { label: '小部分时间', score: 3 }, { label: '相当多时间', score: 2 }, { label: '绝大部分或全部时间', score: 1 },
+      ] },
+      { id: 6, text: '我手脚发抖打颤' },
+      { id: 7, text: '我因为头痛、颈痛和背痛而苦恼' },
+      { id: 8, text: '我感觉容易衰弱和疲乏' },
+      { id: 9, text: '我觉得心平气和，并且容易安静坐着', options: [
+        { label: '没有或很少时间', score: 4 }, { label: '小部分时间', score: 3 }, { label: '相当多时间', score: 2 }, { label: '绝大部分或全部时间', score: 1 },
+      ] },
+      { id: 10, text: '我觉得心跳得很快' },
+      { id: 11, text: '我因为一阵阵头晕而苦恼' },
+      { id: 12, text: '我有过晕倒发作，或觉得要晕倒似的' },
+      { id: 13, text: '我呼气吸气都感到很容易', options: [
+        { label: '没有或很少时间', score: 4 }, { label: '小部分时间', score: 3 }, { label: '相当多时间', score: 2 }, { label: '绝大部分或全部时间', score: 1 },
+      ] },
+      { id: 14, text: '我手脚麻木和刺痛' },
+      { id: 15, text: '我因为胃痛和消化不良而苦恼' },
+      { id: 16, text: '我常常要小便' },
+      { id: 17, text: '我的手常常是干燥温暖的', options: [
+        { label: '没有或很少时间', score: 4 }, { label: '小部分时间', score: 3 }, { label: '相当多时间', score: 2 }, { label: '绝大部分或全部时间', score: 1 },
+      ] },
+      { id: 18, text: '我脸红发热' },
+      { id: 19, text: '我容易入睡并且一夜睡得很好', options: [
+        { label: '没有或很少时间', score: 4 }, { label: '小部分时间', score: 3 }, { label: '相当多时间', score: 2 }, { label: '绝大部分或全部时间', score: 1 },
+      ] },
+      { id: 20, text: '我做噩梦' },
+    ],
+    interpretations: [
+      { min: 20, max: 39, level: '无焦虑症状', color: '#10B981', description: '粗分 20-39 分（标准分 = 粗分 × 1.25，约 <50 分），焦虑水平在正常范围。', suggestion: '保持规律作息与运动；遇持续压力可通过呼吸放松、正念练习调节。' },
+      { min: 40, max: 47, level: '轻度焦虑', color: '#F59E0B', description: '粗分 40-47 分（标准分约 50-59 分），提示轻度焦虑。', suggestion: '记录焦虑诱因与躯体反应，尝试规律运动与放松训练；2 周后复测，不缓解可至心理科咨询。' },
+      { min: 48, max: 55, level: '中度焦虑', color: '#E76F51', description: '粗分 48-55 分（标准分约 60-69 分），中度焦虑，可能影响日常功能。', suggestion: '建议至精神心理科评估，心理治疗（如 CBT）为主要手段，药物需医生评估后使用。' },
+      { min: 56, max: 80, level: '重度焦虑', color: '#DC2626', description: '粗分 ≥56 分（标准分约 ≥70 分），提示重度焦虑。', suggestion: '建议尽快就诊精神心理科系统评估；惊恐发作频繁或出现自伤念头请立即就医。' },
+    ],
+    relatedDiseases: [],
+  },
 ];
 
-export const scaleCategories = ['全部', '精神心理', '睡眠医学', '呼吸内科', '神经内科', '预防医学'];
+clinicalScales.push(...scalesExtraA, ...scalesExtraB);
+
+export const scaleCategories = [
+  '全部', '精神心理', '睡眠医学', '神经内科', '呼吸内科', '心血管内科',
+  '消化内科', '内分泌科', '泌尿外科', '妇产科', '康复医学', '老年医学', '预防医学',
+];
 
 export function getScaleById(id: string): ClinicalScale | undefined {
   return clinicalScales.find((s) => s.id === id);

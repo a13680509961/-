@@ -11,10 +11,19 @@ import Scales from '@/pages/Scales';
 import ScaleDetail from '@/pages/ScaleDetail';
 import Guidelines from '@/pages/Guidelines';
 import GuidelineDetail from '@/pages/GuidelineDetail';
+import FollowUps from '@/pages/FollowUps';
+import FollowUpNew from '@/pages/FollowUpNew';
+import FollowUpDetail from '@/pages/FollowUpDetail';
+import Triage from '@/pages/Triage';
+import Diseases from '@/pages/Diseases';
+import Drugs from '@/pages/Drugs';
+import DrugDetail from '@/pages/DrugDetail';
+
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <div className="min-h-screen flex flex-col bg-neutral-50">
         <Navbar />
         <main className="flex-1">
@@ -22,6 +31,10 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/consult" element={<Consult />} />
             <Route path="/result/:id" element={<Result />} />
+            <Route path="/triage/:id" element={<Triage />} />
+            <Route path="/diseases" element={<Diseases />} />
+            <Route path="/drugs" element={<Drugs />} />
+            <Route path="/drugs/:id" element={<DrugDetail />} />
             <Route path="/knowledge" element={<Knowledge />} />
             <Route path="/knowledge/:slug" element={<KnowledgeDetail />} />
             <Route path="/history" element={<History />} />
@@ -29,6 +42,9 @@ export default function App() {
             <Route path="/scales/:id" element={<ScaleDetail />} />
             <Route path="/guidelines" element={<Guidelines />} />
             <Route path="/guidelines/:id" element={<GuidelineDetail />} />
+            <Route path="/follow-up" element={<FollowUps />} />
+            <Route path="/follow-up/new" element={<FollowUpNew />} />
+            <Route path="/follow-up/:id" element={<FollowUpDetail />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

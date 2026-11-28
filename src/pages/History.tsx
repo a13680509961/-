@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { History as HistoryIcon, Trash2, FileQuestion, AlertTriangle, AlertCircle, CheckCircle, Heart, Clock } from 'lucide-react';
+import { History as HistoryIcon, Trash2, FileQuestion, AlertTriangle, AlertCircle, CheckCircle, Heart, Clock, CalendarCheck } from 'lucide-react';
 import { loadAll, deleteById, clearAll, formatRelative } from '@/utils/storage';
+import { findVisitByResult } from '@/utils/followUp';
 import type { DiagnosisResult } from '@/utils/diagnose';
 import { bodyParts } from '@/data/bodyParts';
 
@@ -12,6 +13,7 @@ const cfg = {
 };
 
 export default function History() {
+  const navigate = useNavigate();
   const [records, setRecords] = useState<DiagnosisResult[]>(loadAll());
   const refresh = () => setRecords(loadAll());
   const del = (id: string) => { if (confirm('确认删除此条记录吗？')) { deleteById(id); refresh(); } };
@@ -44,6 +46,7 @@ export default function History() {
             const Icon = c.icon;
             const top = record.diseases[0];
             const bpName = bodyParts.find((b) => b.id === record.input.bodyPartId)?.name || record.input.bodyPartId;
+            const linkedVisit = findVisitByResult(record.id);
             return (
               <div key={record.id} className="card p-5 hover:shadow-md animate-fadeInUp" style={{ animationDelay: `${idx*0.05}s` }}>
                 <Link to={`/result/${record.id}`} className="block">
@@ -55,6 +58,16 @@ export default function History() {
                         {top && <span className="text-xs px-2 py-0.5 rounded bg-primary/10 text-primary font-medium">{top.probability}% 可能性</span>}
                       </div>
                       <p className="text-sm text-neutral-500 truncate mb-3">{record.input.description}</p>
+                      {linkedVisit && (
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(`/follow-up/${linkedVisit.id}`); }}
+                          className="inline-flex items-center gap-1 text-xs text-primary bg-primary/10 hover:bg-primary/15 px-2.5 py-1 rounded-full mb-3 cursor-pointer"
+                        >
+                          <CalendarCheck className="w-3 h-3" />已记录就医 · 查看回访计划
+                        </span>
+                      )}
                       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-400">
                         <span className="flex items-center gap-1"><Heart className="w-3 h-3" />{bpName}</span>
                         <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{formatRelative(record.createdAt)}</span>

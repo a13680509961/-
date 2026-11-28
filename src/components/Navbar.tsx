@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Heart, Menu, X } from 'lucide-react';
+import { Heart, Menu, X, LibraryBig } from 'lucide-react';
 
 const navItems = [
-  { to: '/', label: '首页' },
-  { to: '/consult', label: '智能问诊' },
-  { to: '/scales', label: '临床量表' },
-  { to: '/guidelines', label: '临床指南' },
-  { to: '/knowledge', label: '健康知识' },
-  { to: '/history', label: '问诊历史' },
+  { to: '/', label: '首页', lgOnly: false },
+  { to: '/consult', label: '智能问诊', lgOnly: false },
+  { to: '/follow-up', label: '就医回访', lgOnly: false },
+  { to: '/diseases', label: '疾病库', lgOnly: false },
+  { to: '/drugs', label: '药品库', lgOnly: true },
+  { to: '/scales', label: '临床量表', lgOnly: false },
+  { to: '/guidelines', label: '临床指南', lgOnly: false },
+  { to: '/knowledge', label: '健康知识', lgOnly: true },
+  { to: '/history', label: '问诊历史', lgOnly: true },
 ];
 
 export default function Navbar() {
@@ -31,7 +34,9 @@ export default function Navbar() {
               <NavLink
                 key={item.to} to={item.to} end={item.to === '/'}
                 className={({ isActive }) =>
-                  `px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  `px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                    item.lgOnly ? 'hidden lg:inline-flex items-center' : ''
+                  } ${
                     isActive ? 'text-primary bg-primary/10' : 'text-neutral-600 hover:text-primary hover:bg-primary/5'
                   }`
                 }
@@ -40,7 +45,7 @@ export default function Navbar() {
               </NavLink>
             ))}
           </nav>
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <NavLink to="/consult" className="btn-primary !py-2 !px-5 text-sm">开始问诊</NavLink>
           </div>
           <button className="md:hidden p-2 rounded-lg hover:bg-neutral-100" onClick={() => setOpen((v) => !v)}>

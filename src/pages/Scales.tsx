@@ -10,6 +10,13 @@ const categoryColors: Record<string, string> = {
   呼吸内科: '#0D7C66',
   神经内科: '#E76F51',
   预防医学: '#F59E0B',
+  心血管内科: '#DC2626',
+  消化内科: '#14A387',
+  内分泌科: '#0891B2',
+  泌尿外科: '#2563EB',
+  妇产科: '#DB2777',
+  康复医学: '#65A30D',
+  老年医学: '#78716C',
 };
 
 export default function Scales() {
