@@ -3,6 +3,8 @@
 
 import { scalesExtraA } from './scalesExtraA';
 import { scalesExtraB } from './scalesExtraB';
+import { scalesExtraC } from './scalesExtraC';
+import { scalesExtraD } from './scalesExtraD';
 
 export interface ScaleOption {
   label: string;
@@ -890,11 +892,12 @@ export const clinicalScales: ClinicalScale[] = [
   },
 ];
 
-clinicalScales.push(...scalesExtraA, ...scalesExtraB);
+clinicalScales.push(...scalesExtraA, ...scalesExtraB, ...scalesExtraC, ...scalesExtraD);
 
 export const scaleCategories = [
   '全部', '精神心理', '睡眠医学', '神经内科', '呼吸内科', '心血管内科',
   '消化内科', '内分泌科', '泌尿外科', '妇产科', '康复医学', '老年医学', '预防医学',
+  '肾内科', '风湿免疫科', '感染科',
 ];
 
 export function getScaleById(id: string): ClinicalScale | undefined {

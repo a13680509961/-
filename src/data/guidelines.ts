@@ -3,6 +3,8 @@
 
 import { guidelinesExtraA } from './guidelinesExtraA';
 import { guidelinesExtraB } from './guidelinesExtraB';
+import { guidelinesExtraC } from './guidelinesExtraC';
+import { guidelinesExtraD } from './guidelinesExtraD';
 
 export interface GuidelineSection {
   heading: string;
@@ -652,7 +654,7 @@ export const clinicalGuidelines: ClinicalGuideline[] = [
   },
 ];
 
-clinicalGuidelines.push(...guidelinesExtraA, ...guidelinesExtraB);
+clinicalGuidelines.push(...guidelinesExtraA, ...guidelinesExtraB, ...guidelinesExtraC, ...guidelinesExtraD);
 
 export const guidelineDepartments = [
   '全部', '心血管内科', '内分泌科', '呼吸内科', '消化内科', '肾内科', '神经内科',

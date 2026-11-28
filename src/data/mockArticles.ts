@@ -1,5 +1,10 @@
 import { articlesExtraA } from './articlesExtraA';
 import { articlesExtraB } from './articlesExtraB';
+import { articlesExtraC } from './articlesExtraC';
+import { articlesExtraD } from './articlesExtraD';
+import { articlesExtraE } from './articlesExtraE';
+import { articlesExtraF } from './articlesExtraF';
+import { articlesExtraG } from './articlesExtraG';
 
 export interface Article {
   slug: string;
@@ -413,4 +418,4 @@ export const mockArticles: Article[] = [
   },
 ];
 
-mockArticles.push(...articlesExtraA, ...articlesExtraB);
+mockArticles.push(...articlesExtraA, ...articlesExtraB, ...articlesExtraC, ...articlesExtraD, ...articlesExtraE, ...articlesExtraF, ...articlesExtraG);
