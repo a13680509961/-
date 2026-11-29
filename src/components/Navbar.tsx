@@ -11,6 +11,7 @@ const navItems = [
   { to: '/diseases', label: '疾病库', lgOnly: false },
   { to: '/drugs', label: '药品库', lgOnly: true },
   { to: '/scales', label: '临床量表', lgOnly: false },
+  { to: '/clinical-tools', label: '临床工具', lgOnly: true },
   { to: '/guidelines', label: '临床指南', lgOnly: false },
   { to: '/knowledge', label: '健康知识', lgOnly: true },
   { to: '/history', label: '问诊历史', lgOnly: true },
