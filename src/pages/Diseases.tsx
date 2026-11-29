@@ -125,14 +125,15 @@ export default function Diseases() {
             <>
               <div className="space-y-2">
                 {shown.map((e) => (
-                  <div key={e.code} className="card p-4 flex items-start gap-3 hover:shadow-sm transition-shadow">
+                  <Link key={e.code} to={`/diseases/${e.code}`} className="card p-4 flex items-start gap-3 hover:shadow-sm hover:border-primary/40 transition-all group">
                     <span className="font-mono text-[11px] px-2 py-1 rounded-md bg-neutral-100 text-neutral-500 flex-shrink-0 mt-0.5">{e.code}</span>
                     <div className="flex-1 min-w-0">
-                      <div className="font-medium text-neutral-900 leading-snug">{e.name}</div>
+                      <div className="font-medium text-neutral-900 leading-snug group-hover:text-primary transition-colors">{e.name}</div>
                       <div className="text-xs text-neutral-400 mt-1 truncate">{e.chapter}{e.block ? ` · ${e.block}` : ''}</div>
                     </div>
                     <span className="text-[11px] px-2 py-1 rounded-full bg-primary/10 text-primary whitespace-nowrap flex-shrink-0">{e.department}</span>
-                  </div>
+                    <ArrowRight className="w-4 h-4 text-neutral-300 group-hover:text-primary shrink-0 mt-0.5" />
+                  </Link>
                 ))}
               </div>
 

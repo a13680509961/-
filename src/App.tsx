@@ -16,6 +16,7 @@ import FollowUpNew from '@/pages/FollowUpNew';
 import FollowUpDetail from '@/pages/FollowUpDetail';
 import Triage from '@/pages/Triage';
 import Diseases from '@/pages/Diseases';
+import DiseaseDetail from '@/pages/DiseaseDetail';
 import Drugs from '@/pages/Drugs';
 import DrugDetail from '@/pages/DrugDetail';
 import LabReport from '@/pages/LabReport';
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/result/:id" element={<Result />} />
             <Route path="/triage/:id" element={<Triage />} />
             <Route path="/diseases" element={<Diseases />} />
+            <Route path="/diseases/:code" element={<DiseaseDetail />} />
             <Route path="/drugs" element={<Drugs />} />
             <Route path="/drugs/:id" element={<DrugDetail />} />
             <Route path="/lab-report" element={<LabReport />} />

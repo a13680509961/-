@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, AlertTriangle, CheckCircle, AlertCircle,
   Stethoscope, Lightbulb, Heart, Clock, Trash2, ClipboardCheck,
-  Pill, FileSearch, Activity, CalendarCheck, UserCheck, ShieldAlert
+  Pill, FileSearch, Activity, CalendarCheck, UserCheck, ShieldAlert, BookOpen
 } from 'lucide-react';
 import { loadById, deleteById, formatDate } from '@/utils/storage';
 import { findVisitByResult } from '@/utils/followUp';
 import { buildTriage, triageLevelMeta } from '@/utils/triage';
 import type { DiagnosisResult } from '@/utils/diagnose';
+import { matchArticlesByDiseases } from '@/utils/related';
 import { bodyParts, companionSymptoms, durationOptions, severityOptions } from '@/data/bodyParts';
 
 const assessCfg = {
@@ -45,6 +46,9 @@ export default function Result() {
   const triageMeta = triageLevelMeta[triage.level];
   const TriageIcon = triage.level === 'emergency' ? AlertTriangle : triage.level === 'urgent' ? AlertCircle : triage.level === 'observe' ? CheckCircle : Stethoscope;
   const internetLabel = triage.internet.fit === 'suitable' ? '适合线上' : triage.internet.fit === 'limited' ? '线上受限' : '需线下就诊';
+  const relatedArticles = result.diseases.length > 0
+    ? matchArticlesByDiseases(result.diseases.map((d) => d.disease.name), 4)
+    : [];
 
   const del = () => { if (confirm('确认删除此条问诊记录吗？')) { deleteById(result.id); navigate('/history', { replace: true }); } };
 
@@ -263,6 +267,30 @@ export default function Result() {
                 <p className="text-xs text-neutral-700 leading-relaxed">{topDisease.disease.whenToSeeDoctor}</p>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 相关知识科普 */}
+      {relatedArticles.length > 0 && (
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="w-8 h-8 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><BookOpen className="w-4 h-4" /></div>
+            <h2 className="font-display text-xl font-bold text-neutral-900">相关知识科普</h2>
+          </div>
+          <div className="space-y-3">
+            {relatedArticles.map((a) => (
+              <Link key={a.slug} to={`/knowledge/${a.slug}`} className="card p-4 flex items-start gap-3 hover:-translate-y-0.5 transition-all block">
+                <div className="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center" style={{ backgroundColor: a.imageColor }}>
+                  <BookOpen className="w-4 h-4 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-neutral-900 text-sm leading-snug">{a.title}</h3>
+                  <p className="text-xs text-neutral-500 line-clamp-2 mt-1">{a.summary}</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-300 shrink-0 mt-1" />
+              </Link>
+            ))}
           </div>
         </div>
       )}
