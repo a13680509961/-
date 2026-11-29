@@ -19,6 +19,7 @@ import Diseases from '@/pages/Diseases';
 import DiseaseDetail from '@/pages/DiseaseDetail';
 import Drugs from '@/pages/Drugs';
 import DrugDetail from '@/pages/DrugDetail';
+import DrugInternational from '@/pages/DrugInternational';
 import LabReport from '@/pages/LabReport';
 import Health from '@/pages/Health';
 import ClinicalTools from '@/pages/ClinicalTools';
@@ -40,6 +41,7 @@ export default function App() {
             <Route path="/diseases/:code" element={<DiseaseDetail />} />
             <Route path="/drugs" element={<Drugs />} />
             <Route path="/drugs/:id" element={<DrugDetail />} />
+            <Route path="/fda-drugs" element={<DrugInternational />} />
             <Route path="/lab-report" element={<LabReport />} />
             <Route path="/health" element={<Health />} />
             <Route path="/clinical-tools" element={<ClinicalTools />} />

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Pill, Filter, ChevronRight, Loader2, Database, AlertTriangle, Sparkles } from 'lucide-react';
+import { Search, Pill, Filter, ChevronRight, Loader2, Database, AlertTriangle, Sparkles, Globe } from 'lucide-react';
 import { DRUG_DISCLAIMER, DrugIndexEntry, DrugMeta, loadDrugIndex, loadDrugMeta } from '@/utils/drugs';
 
 const PAGE_SIZE = 30;
@@ -63,8 +63,13 @@ export default function Drugs() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fadeIn">
       <div className="mb-8">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-neutral-900 mb-3">药品说明书库</h1>
-        <p className="text-neutral-500 max-w-3xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-neutral-900">药品说明书库</h1>
+          <Link to="/fda-drugs" className="btn-secondary whitespace-nowrap">
+            <Globe className="w-4 h-4" />国际药品查询（FDA）
+          </Link>
+        </div>
+        <p className="text-neutral-500 max-w-3xl mt-3">
           收录 {index.length || '…'} 份市售药品说明书原文摘录，覆盖适应症、成分、用法用量、不良反应、禁忌、注意事项、药物相互作用与批准文号，支持按名称、拼音首字母、成分检索。
         </p>
       </div>
