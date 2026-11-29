@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  ArrowLeft, ArrowRight, CheckCircle2, ClipboardList, Clock, Info, RotateCcw,
+  ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ClipboardList, Clock, Info, RotateCcw,
   ShieldAlert, Stethoscope, Users,
 } from 'lucide-react';
 import { getScaleById, interpretScore } from '@/data/clinicalScales';
 import { mockDiseases } from '@/data/mockDiseases';
 import { saveScaleResult } from '@/utils/scaleStorage';
+import { pubmedSearch, scaleSearchTerm } from '@/utils/source';
 
 export default function ScaleDetail() {
   const { id } = useParams<{ id: string }>();
@@ -70,9 +71,19 @@ export default function ScaleDetail() {
           <div className="flex items-center gap-2 text-neutral-600"><Clock className="w-4 h-4 text-primary" />约 {scale.timeMinutes} 分钟</div>
           <div className="flex items-center gap-2 text-neutral-600"><Users className="w-4 h-4 text-primary" />{scale.applicable}</div>
         </div>
-        <div className="mt-5 pt-4 border-t border-neutral-100 flex items-start gap-2 text-xs text-neutral-400">
-          <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-          <span>量表出处：{scale.source}。测评结果仅供自我参考，不构成医学诊断。</span>
+        <div className="mt-5 pt-4 border-t border-neutral-100 space-y-2">
+          <div className="flex items-start gap-2 text-xs text-neutral-400">
+            <Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+            <span>量表出处：{scale.source}。测评结果仅供自我参考，不构成医学诊断。</span>
+          </div>
+          <a
+            href={pubmedSearch(scaleSearchTerm(scale.fullName, scale.source))}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs text-primary font-medium hover:underline"
+          >
+            <BookOpen className="w-3.5 h-3.5" /> 查看原文献入口（PubMed）
+          </a>
         </div>
       </div>
 

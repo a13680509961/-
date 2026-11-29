@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 import {
-  ArrowLeft, BookMarked, Building2, Calendar, ChevronRight, Sparkles,
+  ArrowLeft, BookMarked, BookOpen, Building2, Calendar, ChevronRight, Sparkles,
   ShieldAlert, Stethoscope, Layers,
 } from 'lucide-react';
 import { getGuidelineById } from '@/data/guidelines';
 import { mockDiseases } from '@/data/mockDiseases';
+import { scholarSearch } from '@/utils/source';
 
 export default function GuidelineDetail() {
   const { id } = useParams<{ id: string }>();
@@ -94,6 +95,24 @@ export default function GuidelineDetail() {
           </div>
         </div>
       )}
+
+      {/* 原文献入口 */}
+      <div className="card p-5 mb-6">
+        <div className="flex items-center gap-2 text-neutral-800 font-semibold mb-3">
+          <BookOpen className="w-4 h-4 text-primary" /> 原文献入口
+        </div>
+        <div className="text-sm text-neutral-600 mb-3">
+          {guide.issuer} · {guide.year} 年发布 · 原文出处可检索
+        </div>
+        <a
+          href={scholarSearch(guide.title)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+        >
+          <BookOpen className="w-4 h-4" /> 检索本指南原文
+        </a>
+      </div>
 
       {/* 证据说明 */}
       <div className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/5 p-4 mb-8">
