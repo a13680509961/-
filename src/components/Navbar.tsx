@@ -6,6 +6,7 @@ const navItems = [
   { to: '/', label: '首页', lgOnly: false },
   { to: '/consult', label: '智能问诊', lgOnly: false },
   { to: '/lab-report', label: '报告解读', lgOnly: false },
+  { to: '/health', label: '健康管理', lgOnly: true },
   { to: '/follow-up', label: '就医回访', lgOnly: false },
   { to: '/diseases', label: '疾病库', lgOnly: false },
   { to: '/drugs', label: '药品库', lgOnly: true },
