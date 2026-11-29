@@ -1,17 +1,58 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search, Pill, Globe, Loader2, AlertCircle, ChevronDown, ChevronUp,
   Info, ArrowLeft, Building2, ShieldAlert,
 } from 'lucide-react';
 import { searchFdaDrugs, type FdaDrug } from '@/utils/openfda';
+import { translateText } from '@/utils/translate';
 
 function Section({ label, text }: { label: string; text: string }) {
+  const [zh, setZh] = useState('');
+  const [status, setStatus] = useState<'loading' | 'done' | 'error'>('loading');
+  const [showEn, setShowEn] = useState(false);
+
+  useEffect(() => {
+    if (!text) return;
+    let alive = true;
+    setStatus('loading');
+    setShowEn(false);
+    translateText(text)
+      .then((t) => {
+        if (alive) {
+          setZh(t);
+          setStatus('done');
+        }
+      })
+      .catch(() => {
+        if (alive) setStatus('error');
+      });
+    return () => {
+      alive = false;
+    };
+  }, [text]);
+
   if (!text) return null;
   return (
     <div className="border-t border-neutral-100 pt-4 mt-4 first:mt-0 first:pt-0 first:border-t-0">
       <h4 className="text-sm font-semibold text-neutral-900 mb-2">{label}</h4>
-      <p className="text-sm text-neutral-600 leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto">{text}</p>
+      {status === 'loading' && (
+        <p className="text-sm text-neutral-400 flex items-center gap-2"><Loader2 className="w-3.5 h-3.5 animate-spin" />翻译中…</p>
+      )}
+      {status === 'error' && (
+        <p className="text-sm text-neutral-600 leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto">{text}</p>
+      )}
+      {status === 'done' && (
+        <div>
+          <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto">{zh}</p>
+          <button onClick={() => setShowEn((v) => !v)} className="text-xs text-primary hover:underline mt-2">
+            {showEn ? '收起英文原文' : '查看英文原文'}
+          </button>
+          {showEn && (
+            <p className="text-xs text-neutral-400 leading-relaxed whitespace-pre-wrap mt-2 max-h-64 overflow-y-auto">{text}</p>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -58,7 +99,7 @@ export default function DrugInternational() {
         </div>
         <p className="text-neutral-500 leading-relaxed">
           查询美国 FDA 批准的药品标签与说明书（适应症、用法用量、禁忌、警告、不良反应、相互作用等）。
-          数据实时来自 OpenFDA，为英文原文；输入英文通用名（generic name）或商品名。
+          数据实时来自 OpenFDA，并自动翻译为中文（可切换查看英文原文）。输入英文通用名（generic name）或商品名。
         </p>
       </div>
 
@@ -82,7 +123,7 @@ export default function DrugInternational() {
         </div>
         <div className="flex items-center gap-2 mt-3 text-xs text-neutral-400">
           <Info className="w-3.5 h-3.5" />
-          <span>OpenFDA 为美国服务器，首次查询可能需 10–30 秒，请耐心等待。</span>
+          <span>OpenFDA 为美国服务器，首次查询可能需 10–30 秒；内容自动翻译为中文，免费翻译接口有每日额度，超限时自动显示英文原文。</span>
         </div>
       </div>
 
