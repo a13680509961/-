@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { Heart, Stethoscope, BookOpen, Clock, ClipboardList, ArrowRight, Sparkles, Zap, FileText, BookMarked, CalendarCheck, LibraryBig, Pill, FlaskConical, HeartPulse } from 'lucide-react';
 import { mockArticles } from '@/data/mockArticles';
 import { bodyParts, bodyPartEmojis } from '@/data/bodyParts';
-import { icd10Catalog } from '@/data/icd10Catalog';
 import { clinicalScales } from '@/data/clinicalScales';
 import { clinicalGuidelines } from '@/data/guidelines';
 import { loadDrugMeta } from '@/utils/drugs';
+import { loadIcd11 } from '@/utils/icd11';
 
 const features = [
   { icon: Stethoscope, title: '智能问诊', desc: '多维度症状采集，AI 辅助健康分析', color: 'bg-primary/10 text-primary', to: '/consult' },
@@ -23,6 +23,7 @@ const features = [
 
 export default function Home() {
   const [drugTotal, setDrugTotal] = useState<number | null>(null);
+  const [icd11Total, setIcd11Total] = useState<number | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -31,13 +32,18 @@ export default function Home() {
         if (alive) setDrugTotal(m.total);
       })
       .catch(() => {});
+    loadIcd11()
+      .then((d) => {
+        if (alive) setIcd11Total(d.total);
+      })
+      .catch(() => {});
     return () => {
       alive = false;
     };
   }, []);
 
   const stats = [
-    { icon: LibraryBig, value: icd10Catalog.length.toLocaleString(), label: '疾病类目' },
+    { icon: LibraryBig, value: icd11Total ? icd11Total.toLocaleString() : '1.3 万+', label: '疾病类目' },
     { icon: Pill, value: drugTotal ? drugTotal.toLocaleString() : '1.1 万+', label: '药品说明书' },
     { icon: ClipboardList, value: `${clinicalScales.length}`, label: '临床量表' },
     { icon: BookMarked, value: `${clinicalGuidelines.length}`, label: '临床指南' },
