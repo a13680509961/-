@@ -1,17 +1,19 @@
 import { useState } from 'react';
-import { Calculator, TrendingUp, FileHeart, Bell, HeartPulse } from 'lucide-react';
+import { Calculator, TrendingUp, FileHeart, Bell, HeartPulse, Database } from 'lucide-react';
 import Tools from '@/components/health/Tools';
 import Records from '@/components/health/Records';
 import Profile from '@/components/health/Profile';
 import Medication from '@/components/health/Medication';
+import DataTransfer from '@/components/health/DataTransfer';
 
-type Tab = 'tools' | 'records' | 'profile' | 'medication';
+type Tab = 'tools' | 'records' | 'profile' | 'medication' | 'transfer';
 
 const tabs: { id: Tab; name: string; icon: typeof Calculator }[] = [
   { id: 'tools', name: '健康工具', icon: Calculator },
   { id: 'records', name: '健康记录', icon: TrendingUp },
   { id: 'profile', name: '健康档案', icon: FileHeart },
   { id: 'medication', name: '用药提醒', icon: Bell },
+  { id: 'transfer', name: '数据备份', icon: Database },
 ];
 
 export default function Health() {
@@ -44,6 +46,7 @@ export default function Health() {
       {tab === 'records' && <Records />}
       {tab === 'profile' && <Profile />}
       {tab === 'medication' && <Medication />}
+      {tab === 'transfer' && <DataTransfer />}
     </div>
   );
 }
