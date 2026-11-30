@@ -40,3 +40,7 @@ video_view/
 就医后回访功能.md
 # ICD-11 抓取中间产物
 scripts/icd11-raw.json
+
+# 临时调试产物
+tmp_*.json
+tmp_*.txt
