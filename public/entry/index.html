@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0D7C66" />
+<title>诊知 · AI 辅助健康工具</title>
+<meta name="description" content="诊知整合症状问诊、药品说明书、疾病库、临床量表、指南与健康科普，手机、平板、电脑均可使用。" />
+<style>
+  :root {
+    --primary: #0D7C66;
+    --primary-dark: #095C4C;
+    --accent: #F59E0B;
+    --ink: #111827;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --bg: #F9FAFB;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+  }
+
+  /* 顶栏 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 0 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mark {
+    width: 40px; height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(140deg, var(--primary), #0FA37F);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px -8px rgba(13,124,102,.75);
+    flex: 0 0 auto;
+  }
+  .mark svg { width: 22px; height: 22px; fill: #fff; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .5px; }
+  .brand-sub { font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+  .top-link {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+    padding: 8px 14px;
+    border: 1px solid rgba(13,124,102,.28);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* 主体 */
+  main { padding: 8px 0 0; }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 12px 0 8px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    color: var(--primary);
+    background: rgba(13,124,102,.1);
+    border-radius: 999px;
+    padding: 6px 13px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 6.4vw, 46px);
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -.4px;
+  }
+  h1 .hl { color: var(--primary); }
+  h1 .hl2 { color: #B45309; }
+  .lede {
+    margin: 0 0 22px;
+    font-size: clamp(14px, 3.6vw, 17px);
+    line-height: 1.75;
+    color: #4B5563;
+    max-width: 34em;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #0FA37F);
+    color: #fff;
+    box-shadow: 0 12px 26px -12px rgba(13,124,102,.9);
+  }
+  .btn-primary:active { transform: translateY(1px) scale(.99); }
+  .btn-ghost {
+    background: #fff;
+    color: var(--primary);
+    border-color: rgba(13,124,102,.25);
+  }
+  .btn-ghost:active { transform: scale(.99); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .stat b { display: block; font-size: 17px; line-height: 1.2; }
+  .stat span { font-size: 11px; color: var(--muted); }
+
+  /* 功能卡 */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card:active { transform: scale(.995); }
+  .ico {
+    flex: 0 0 auto;
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    background: rgba(13,124,102,.1);
+  }
+  .card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+  .card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+  footer {
+    margin-top: 26px;
+    padding: 18px 0 max(28px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #9CA3AF;
+  }
+
+  /* 平板：768 起两列 */
+  @media (min-width: 768px) {
+    .topbar { padding: 24px 0 12px; }
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+      padding: 20px 0 12px;
+    }
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 30px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 18px; }
+  }
+
+  /* 桌面：1024 起更宽松，功能卡三列 */
+  @media (min-width: 1024px) {
+    body { background:
+      radial-gradient(1100px 520px at 88% -10%, rgba(13,124,102,.10), transparent 62%),
+      radial-gradient(820px 460px at -8% 108%, rgba(245,158,11,.12), transparent 60%),
+      var(--bg);
+      background-attachment: fixed;
+    }
+    .wrap { padding-left: 32px; padding-right: 32px; }
+    main { padding-top: 18px; }
+    .hero { grid-template-columns: 1.05fr .95fr; gap: 56px; padding: 34px 0 20px; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -20px rgba(17,24,39,.35); border-color: rgba(13,124,102,.35); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary:hover { box-shadow: 0 16px 30px -12px rgba(13,124,102,.95); }
+    .top-link:hover { background: rgba(13,124,102,.08); }
+    footer { margin-top: 38px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12c-1.8 4.3-9.3 9-9.3 9z"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">诊知</span>
+          <span class="brand-sub">ZHEN ZHI</span>
+        </div>
+      </div>
+      <a class="top-link" href="../">打开完整站</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">AI 辅助 · 医生级处理意见</div>
+          <h1>让症状<span class="hl">有迹可循</span><br />让处理<span class="hl2">有据可依</span></h1>
+          <p class="lede">描述您的不适，AI 匹配可能的健康方向，并给出包含初步处理、检查建议、用药参考与治疗方案的完整参考意见。手机、平板、电脑均可直接使用。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="../consult">开始智能问诊</a>
+            <a class="btn btn-ghost" href="../diseases">浏览疾病库</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>1.3 万+</b><span>疾病类目</span></div>
+            <div class="stat"><b>1.1 万+</b><span>药品说明书</span></div>
+            <div class="stat"><b>110</b><span>临床量表</span></div>
+            <div class="stat"><b>100</b><span>临床指南</span></div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <a class="card" href="../consult">
+            <div class="ico" aria-hidden="true">🩺</div>
+            <div><h3>智能问诊</h3><p>多维度症状采集，输出可直接执行的医生处理意见</p></div>
+          </a>
+          <a class="card" href="../drugs">
+            <div class="ico" aria-hidden="true">💊</div>
+            <div><h3>药品说明书</h3><p>1.1 万+ 份说明书，适应症、用法用量、禁忌可查</p></div>
+          </a>
+          <a class="card" href="../diseases">
+            <div class="ico" aria-hidden="true">📚</div>
+            <div><h3>疾病库</h3><p>ICD-11 中文全类目，按名称或编码定位就诊方向</p></div>
+          </a>
+          <a class="card" href="../scales">
+            <div class="ico" aria-hidden="true">📋</div>
+            <div><h3>临床量表</h3><p>PHQ-9、GAD-7 等通用量表在线测评并留档</p></div>
+          </a>
+          <a class="card" href="../guidelines">
+            <div class="ico" aria-hidden="true">📖</div>
+            <div><h3>临床指南</h3><p>权威诊疗指南与专家共识的核心要点速览</p></div>
+          </a>
+          <a class="card" href="../knowledge">
+            <div class="ico" aria-hidden="true">🌿</div>
+            <div><h3>健康知识</h3><p>常见疾病与家庭护理的原创科普文章</p></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      本页面内容仅用于健康科普与就诊方向参考，不能替代执业医师的诊断与处方。急危重症请立即前往就近医院急诊。
+    </footer>
+  </div>
+</body>
+</html>

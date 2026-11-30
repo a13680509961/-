@@ -135,7 +135,7 @@ export default function Home() {
             </div>
             <Link to="/consult" className="hidden sm:flex items-center gap-1 text-primary text-sm font-medium hover:gap-2 transition-all">开始问诊 <ArrowRight className="w-4 h-4" /></Link>
           </div>
-          <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 sm:gap-4">
+          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-4">
             {bodyParts.map((bp) => (
               <Link key={bp.id} to="/consult" className="group flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-primary/5 transition-colors">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-neutral-100 group-hover:bg-primary/10 flex items-center justify-center text-2xl">

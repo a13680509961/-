@@ -1,0 +1,1 @@
+{"success": true, "state": "completed", "appId": "app-g4yyz0stebr5", "eventId": 359, "conversationId": "conv-g4yyz0stebr4", "feedback": "诊知入口页多端响应式适配完成", "outputs": [{"name": "需求文档.md", "uri": "/workspace/app-g4yyz0stebr5/docs/prd.md", "mimeType": "text/markdown"}], "versionId": "app_version-g4zmva9xb7k0", "needGenerateApp": false, "requirementType": null, "appType": "TASK"}

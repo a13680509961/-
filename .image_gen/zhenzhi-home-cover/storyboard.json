@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "医学科普网站首页主视觉封面图，横版宽幅构图。整体科技医疗风格，主色深绿 #0D7C66，搭配青绿与薄荷绿渐变、少量米白高光。画面右侧为抽象的医学与人工智能意象：柔和发光的神经网络与基因双螺旋线条、细密清晰的心电图波形、悬浮的微粒光点，隐约可见克制的医疗十字符号与圆形光晕；左侧保留大面积干净留白与柔光渐变，便于叠加页面标题文字。画面内不出现任何文字、字母、数字或伪文字。整体干净克制、高级质感、柔和景深与光晕，背景深色但通透，无血污、无恐怖元素、无真人面孔。",
+    "model": "dumate-image2.2",
+    "resolution": "2K",
+    "aspect_ratio": "16:9",
+    "image_name": "zhenzhi-home-cover.png",
+    "task_id": "1440376429-AigcImageTask-54a6a9354ce1f851f9d930e132bef3b4t",
+    "submit_status": "submitted",
+    "image_url": "https://entertain.bj.bcebos.com/2026-11-29/1795963372590003212_image.png",
+    "poll_status": "success",
+    "local_path": "C:\\Users\\Administrator\\Documents\\trae_projects\\1\\.image_gen\\zhenzhi-home-cover\\zhenzhi-home-cover-20261129224204949.png"
+  }
+]

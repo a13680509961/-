@@ -32,7 +32,7 @@ export default function Navbar() {
               <span className="text-[10px] text-neutral-500 tracking-wider">ZHEN ZHI</span>
             </div>
           </NavLink>
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <NavLink
                 key={item.to} to={item.to} end={item.to === '/'}
@@ -51,14 +51,19 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <NavLink to="/consult" className="btn-primary !py-2 !px-5 text-sm">开始问诊</NavLink>
           </div>
-          <button className="md:hidden p-2 rounded-lg hover:bg-neutral-100" onClick={() => setOpen((v) => !v)}>
+          <button
+            className="lg:hidden p-2 -mr-1 rounded-lg hover:bg-neutral-100 active:bg-neutral-200"
+            aria-label={open ? '关闭菜单' : '打开菜单'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="md:hidden border-t border-neutral-200/60 bg-white">
-          <nav className="px-4 py-3 flex flex-col gap-1">
+        <div className="lg:hidden border-t border-neutral-200/60 bg-white">
+          <nav className="px-4 py-3 grid grid-cols-2 sm:grid-cols-3 gap-1">
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={() => setOpen(false)}
                 className={({ isActive }) =>
@@ -67,7 +72,7 @@ export default function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-            <NavLink to="/consult" onClick={() => setOpen(false)} className="btn-primary mt-2">开始问诊</NavLink>
+            <NavLink to="/consult" onClick={() => setOpen(false)} className="btn-primary mt-2 col-span-full justify-center">开始问诊</NavLink>
           </nav>
         </div>
       )}

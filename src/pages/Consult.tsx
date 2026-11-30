@@ -96,7 +96,7 @@ export default function Consult() {
             <div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-neutral-900 mb-2">您感到不适的主要部位是？</h2>
               <p className="text-sm text-neutral-500 mb-6">选择一个最主要的部位</p>
-              <div className="grid grid-cols-5 gap-3">
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-3">
                 {bodyParts.map((bp) => (
                   <button key={bp.id} onClick={() => store.setBodyPart(bp.id)} className={`flex flex-col items-center gap-2 p-3 rounded-xl border-2 transition-all ${store.bodyPartId === bp.id ? 'border-primary bg-primary/5' : 'border-neutral-200 hover:border-primary/50'}`}>
                     <div className="text-2xl">{bodyPartEmojis[bp.id]}</div>
